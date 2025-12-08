@@ -34,7 +34,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(req->
-                        req.requestMatchers("/public/**").permitAll().
+                        req.requestMatchers("/public/**", "/security/**").permitAll().
                         anyRequest().authenticated()
                                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)

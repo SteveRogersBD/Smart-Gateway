@@ -16,39 +16,37 @@ public class UserController {
     
     @Autowired
     private UserService userService;
-
+    
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        return ResponseEntity.ok(userService.createUser(user));
+    public ApiResponse<User> createUser(@RequestBody User user) {
+        return ApiResponse.onSuccess("Created successfully!!!",
+                userService.createUser(user));
     }
 
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ApiResponse<List<User>> getAllUsers() {
+        return ApiResponse.onSuccess("Users retrieved successfully",
+                userService.getAllUsers());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.getUserById(id));
+    public ApiResponse<User> getUserById(@PathVariable Long id) {
+        return ApiResponse.onSuccess("User retrieved successfully",
+                userService.getUserById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
-        return ResponseEntity.ok(userService.updateUser(id, user));
+    public ApiResponse<User> updateUser(@PathVariable Long id, @RequestBody User user) {
+        return ApiResponse.onSuccess("User updated successfully",
+                userService.updateUser(id, user));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    public ApiResponse<Void> deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
-        return ResponseEntity.ok().build();
+        return ApiResponse.onSuccess("User deleted successfully", null);
     }
 
-    @GetMapping("/username/{username}")
-    public ResponseEntity<User> getUserByUsername(@PathVariable String username) {
-        return ResponseEntity.ok(userService.findByUsername(username));
-    }
-    
-    
 
     @PostMapping("/register")
     public ApiResponse<User> registerUser(@RequestBody RegisterRequest registerRequest)

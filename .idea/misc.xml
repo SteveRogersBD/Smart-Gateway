@@ -7,6 +7,8 @@
         <option value="$PROJECT_DIR$/Gateway/pom.xml" />
         <option value="$PROJECT_DIR$/AuthService/pom.xml" />
         <option value="$PROJECT_DIR$/UserService/pom.xml" />
+        <option value="$PROJECT_DIR$/CommentService/pom.xml" />
+        <option value="$PROJECT_DIR$/PostService/pom.xml" />
       </list>
     </option>
   </component>
